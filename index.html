@@ -40,6 +40,11 @@ img.zoom{cursor:zoom-in;max-width:100%;border-radius:8px;transition:.2s}img.zoom
 .sym:hover,.sym.act{background:var(--yel);transform:translate(-2px,-2px)}
 table{border-collapse:collapse;width:100%}td,th{border:2px solid var(--ink);padding:6px 12px;text-align:left}th{background:var(--blue)}
 tr.hl td{background:var(--yel)}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-size:clamp(13px,2.1vw,27px)}
+#fm .hl{background:var(--yel);border-radius:6px;outline:3px solid var(--ink);font-size:1.14em;transition:.25s;padding:0 3px}
+#fm *{transition:font-size .25s}
+.sym[data-k=td]{grid-column:span 2}.sym .mm{flex:0 1 auto;background:#fff;border-radius:10px;padding:2px 8px;font-size:11px}.sym .mm math{font-size:inherit}
+.s9 img{display:block;height:auto;margin:.35em 0}
 .steps>div:not(.ctl){display:none}.steps>div.show{display:block;animation:in .4s}
 .ctl{display:flex;gap:10px;margin:8px 0}
 .title-big{font-size:clamp(44px,12vw,120px);font-weight:800;letter-spacing:.04em;margin:0;background:linear-gradient(90deg,#ff6bb5,#ffb347,#7ed957,#6c8cff,#c07bff);-webkit-background-clip:text;color:transparent;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
@@ -61,7 +66,7 @@ tr.hl td{background:var(--yel)}
 <body>
 
 <!-- 1 -->
-<section class="slide" data-t="Presentasi SARSA" data-bg="#FEF9F2">
+<section class="slide" data-t="Presentasi SARSA" data-bg="#FEF9F2" style="background:#FEF9F2 url(assets/i1.png) center/cover no-repeat">
  <img class="stk" src="assets/i2.png" style="left:6%;top:10%;width:70px"><img class="stk" src="assets/i4.png" style="right:6%;bottom:12%;width:110px"><img class="stk" src="assets/i50.png" style="left:10%;bottom:10%;width:80px">
  <div class="card mint" style="max-width:760px;text-align:center">
   <div class="pill blue" style="display:inline-block">PRESENTASI</div>
@@ -132,7 +137,7 @@ tr.hl td{background:var(--yel)}
 <!-- 5 -->
 <section class="slide" data-t="Pseudocode & Flowchart" data-bg="#FEADDD">
  <img class="stk" src="assets/i38.png" style="left:3%;bottom:8%;width:90px">
- <h2>Pseudocode &amp; Flowchart</h2>
+ <h2>P0seudocode &amp; Flowchart</h2>
  <div class="row" style="max-width:1100px;align-items:center;justify-content:center">
   <div style="flex:2 1 420px"><img class="zoom" src="assets/i47.png" alt="Pseudocode SARSA"></div>
   <div style="flex:1 1 220px;text-align:center"><img class="zoom" src="assets/i46.png" alt="Flowchart SARSA" style="max-height:62vh"></div>
@@ -143,15 +148,15 @@ tr.hl td{background:var(--yel)}
 <!-- 6 -->
 <section class="slide" data-t="Rumus SARSA (update rule)" data-bg="#FEADDD">
  <div class="pill blue">Rumus Sarsa (update Rule)</div>
- <div class="card" style="text-align:center"><img src="assets/s6_picture28.png" style="width:min(100%,820px)" alt="Rumus SARSA"></div>
+ <div class="card" style="text-align:center;padding:30px 12px;overflow-x:auto"><math display="block" id="fm"><mrow><mrow class="g-q"><mi>Q</mi><mo>(</mo><mrow class="g-cur"><msub><mi>S</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub></mrow><mo>)</mo></mrow><mo>←</mo><mrow class="g-q"><mi>Q</mi><mo>(</mo><mrow class="g-cur"><msub><mi>S</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub></mrow><mo>)</mo></mrow><mo>+</mo><mrow class="g-alpha"><mi>α</mi></mrow><mrow class="g-td"><mo>[</mo><mrow class="g-r"><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mo>+</mo><mrow class="g-gam"><mi>γ</mi></mrow><mrow class="g-q"><mi>Q</mi><mo>(</mo><mrow class="g-next"><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mo>)</mo></mrow><mo>−</mo><mrow class="g-q"><mi>Q</mi><mo>(</mo><mrow class="g-cur"><msub><mi>S</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub></mrow><mo>)</mo></mrow><mo>]</mo></mrow></mrow></math><div style="font-size:13px;opacity:.7;margin-top:8px">Klik salah satu parameter di bawah untuk melihat posisinya pada rumus</div></div>
  <div class="grid2" style="max-width:1100px" id="syms">
-  <div class="sym"><img src="assets/s6_picture32.png" alt="">Current State &amp; Action</div>
-  <div class="sym"><img src="assets/s6_picture52.png" alt="">Discount Factor</div>
-  <div class="sym"><img src="assets/s6_picture36.png" alt="">Action-Value Function</div>
-  <div class="sym"><img src="assets/s6_picture59.png" alt="">Next State &amp; Next Action</div>
-  <div class="sym"><img src="assets/s6_picture40.png" alt="">Learning Rate</div>
-  <div class="sym"><img src="assets/s6_picture60.png" alt="" style="height:auto;width:62%">TD Error</div>
-  <div class="sym"><img src="assets/s6_picture44.png" alt="">Immediate Reward</div>
+  <div class="sym" data-k="cur"><img src="assets/s6_picture32.png" alt="">Current State &amp; Action</div>
+  <div class="sym" data-k="gam"><img src="assets/s6_picture52.png" alt="">Discount Factor</div>
+  <div class="sym" data-k="q"><img src="assets/s6_picture36.png" alt="">Action-Value Function</div>
+  <div class="sym" data-k="next"><img src="assets/s6_picture59.png" alt="">Next State &amp; Next Action</div>
+  <div class="sym" data-k="alpha"><img src="assets/s6_picture40.png" alt="">Learning Rate</div>
+  <div class="sym" data-k="td"><span class="mm"><math><mrow><mo>[</mo><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><mi>Q</mi><mo>(</mo><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>−</mo><mi>Q</mi><mo>(</mo><msub><mi>S</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub><mo>)</mo><mo>]</mo></mrow></math></span>TD Error</div>
+  <div class="sym" data-k="r"><img src="assets/s6_picture44.png" alt="">Immediate Reward</div>
  </div>
 </section>
 
@@ -190,12 +195,12 @@ tr.hl td{background:var(--yel)}
   <div><table>
    <tr><th>Parameter</th><th>Nilai</th></tr><tr><td>Q(s,a)</td><td>0</td></tr><tr><td>Learning rate (α)</td><td>0,1</td></tr>
    <tr><td>Reward (r)</td><td>-1</td></tr><tr><td>Discount factor (γ)</td><td>0,9</td></tr><tr><td>Q(s',a')</td><td>0</td></tr></table></div>
-  <div class="steps" id="st9">
-   <div class="show"><img src="assets/s9_picture29.png" style="max-width:100%" alt=""></div>
-   <div><img src="assets/s9_picture30.png" style="max-width:90%" alt=""></div>
-   <div><img src="assets/s9_picture31.png" style="max-width:70%" alt=""></div>
-   <div><img src="assets/s9_picture32.png" style="max-width:50%" alt=""></div>
-   <div><img src="assets/s9_picture33.png" style="max-width:45%" alt=""></div>
+  <div class="steps s9" id="st9">
+   <div class="show"><img src="assets/s9_picture29.png" style="width:100%" alt=""></div>
+   <div><img src="assets/s9_picture30.png" style="width:66%" alt=""></div>
+   <div><img src="assets/s9_picture31.png" style="width:34%" alt=""></div>
+   <div><img src="assets/s9_picture32.png" style="width:21%" alt=""></div>
+   <div><img src="assets/s9_picture33.png" style="width:20%" alt=""></div>
    <div class="ctl"><button class="tab" onclick="step9(1)">Langkah berikutnya ▶</button><button class="tab" onclick="step9(-9)">↺ Ulang</button></div>
    <i>Contoh pembaruan Q-value pada satu pengalaman awal robot.</i></div>
  </div></div>
@@ -257,7 +262,9 @@ let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListene
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 document.querySelectorAll('img.zoom').forEach(m=>m.onclick=()=>{lb.querySelector('img').src=m.src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
 document.querySelectorAll('#tabs4 .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs4 .tab').forEach(t=>t.classList.toggle('act',t==b));document.querySelectorAll('.tp').forEach(p=>p.hidden=p.dataset.k!=b.dataset.k)});
-document.querySelectorAll('#syms .sym').forEach(s=>s.onclick=()=>s.classList.toggle('act'));
+document.querySelectorAll('#syms .sym').forEach(s=>s.onclick=()=>{const on=!s.classList.contains('act');
+ document.querySelectorAll('#syms .sym').forEach(x=>x.classList.remove('act'));document.querySelectorAll('#fm .hl').forEach(x=>x.classList.remove('hl'));
+ if(on){s.classList.add('act');document.querySelectorAll('#fm .g-'+s.dataset.k).forEach(x=>x.classList.add('hl'))}});
 let k9=0;function step9(d){const v=[...document.querySelectorAll('#st9>div:not(.ctl)')];k9=d<-1?0:Math.min(v.length-1,k9+d);v.forEach((e,j)=>e.classList.toggle('show',j<=k9))}
 go((parseInt(location.hash.slice(1))||1)-1);
 </script>
