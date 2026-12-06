@@ -33,6 +33,7 @@ ul,ol{margin:.3em 0;padding-left:1.3em}
 img.zoom{cursor:zoom-in;max-width:100%;border-radius:8px;transition:.2s}img.zoom:hover{transform:scale(1.02)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;width:100%}
 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--ink);margin-right:10px;font-weight:600}
+.chip.comp{cursor:pointer}.chip.comp.act{background:var(--yel)}.def{display:none;margin-top:8px;padding-top:8px;border-top:2px dashed var(--ink);font-size:.92em;line-height:1.5}.act>.def{display:block;animation:in .3s}.def small{opacity:.75}
 .bub{display:inline-grid;place-items:center;width:130px;height:130px;border-radius:50%;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;text-align:center;cursor:pointer;transition:.3s}
 .bub:hover{transform:rotate(-6deg) scale(1.08)}
 .sym{display:flex;align-items:center;gap:12px;background:var(--blue);border:2.5px solid var(--ink);border-radius:14px;padding:6px 12px;cursor:pointer;transition:.2s;box-shadow:3px 3px 0 var(--ink)}
@@ -97,11 +98,14 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-si
    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
     <div class="bub" style="background:var(--yel)">Reward<br>(Hadiah)</div><div class="bub" style="background:var(--mint)">Punishment<br>(Hukuman)</div></div></div>
   <div><div class="pill" style="background:transparent;border:0;box-shadow:none">Komponen Dasar</div>
-   <div style="display:grid;gap:8px">
-    <div class="chip"><span class="num">1</span>Agent (Agen)</div><div class="chip"><span class="num">2</span>Environment (Lingkungan)</div>
-    <div class="chip"><span class="num">3</span>State (Keadaan)</div><div class="chip"><span class="num">4</span>Action (Tindakan)</div>
-    <div class="chip"><span class="num">5</span>Reward (Hadiah)</div></div></div>
- </div>
+   <div style="font-size:13px;opacity:.7;margin:-4px 0 8px;text-align:center">Klik komponen untuk melihat pengertiannya</div>
+   <div style="display:grid;gap:8px" id="comp">
+    <div class="chip comp" tabindex="0" role="button"><span class="num">1</span>Agent (Agen)<div class="def"><b>Pengertian:</b> Sistem atau pihak yang melakukan pembelajaran dan mengambil keputusan.<br><small>Pada studi kasus: Robot</small></div></div>
+    <div class="chip comp" tabindex="0" role="button"><span class="num">2</span>Environment (Lingkungan)<div class="def"><b>Pengertian:</b> Lingkungan tempat agen berinteraksi dan melakukan tindakan.<br><small>Pada studi kasus: Grid World 4 × 5</small></div></div>
+    <div class="chip comp" tabindex="0" role="button"><span class="num">3</span>State (Keadaan)<div class="def"><b>Pengertian:</b> Kondisi atau keadaan yang sedang dihadapi oleh agen.<br><small>Pada studi kasus: Posisi robot</small></div></div>
+    <div class="chip comp" tabindex="0" role="button"><span class="num">4</span>Action (Tindakan)<div class="def"><b>Pengertian:</b> Tindakan yang dipilih oleh agen berdasarkan keadaan saat ini.<br><small>Pada studi kasus: Atas, bawah, kiri, kanan</small></div></div>
+    <div class="chip comp" tabindex="0" role="button"><span class="num">5</span>Reward (Hadiah)<div class="def"><b>Pengertian:</b> Nilai atau umpan balik yang diberikan lingkungan atas tindakan agen.<br><small>Pada studi kasus: +10 mencapai tujuan, -1 setiap langkah, -5 menabrak rintangan/dinding</small></div></div>
+   </div></div></div>
 </section>
 
 <!-- 4 -->
@@ -113,160 +117,4 @@ math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math;font-si
   <div class="card" style="flex:1;min-height:260px">
    <div class="tp" data-k="a">SARSA (State–Action–Reward–State–Action) adalah salah satu algoritma dalam Reinforcement Learning (pembelajaran penguatan) yang digunakan agar suatu agen (agent) dapat belajar mengambil keputusan atau tindakan terbaik melalui interaksi dengan lingkungan (environment).</div>
    <ol class="tp" data-k="b" hidden>
-    <li><b>Reinforcement Learning:</b> Metode pembelajaran mesin melalui interaksi dengan lingkungan dan pemberian reward.</li>
-    <li><b>Agent:</b> Sistem atau pihak yang melakukan pembelajaran dan mengambil keputusan.</li>
-    <li><b>Environment:</b> Lingkungan tempat agen berinteraksi dan melakukan tindakan.</li>
-    <li><b>State:</b> Kondisi atau keadaan yang sedang dihadapi oleh agen.</li>
-    <li><b>Action:</b> Tindakan yang dipilih oleh agen berdasarkan keadaan saat ini.</li>
-    <li><b>Reward:</b> Nilai atau umpan balik yang diberikan lingkungan atas tindakan agen.</li>
-    <li><b>Policy:</b> Strategi yang digunakan agen untuk menentukan tindakan.</li>
-    <li><b>Q-Value:</b> Nilai yang menunjukkan seberapa baik suatu tindakan pada keadaan tertentu.</li></ol>
-   <ol class="tp" data-k="c" hidden>
-    <li><b>On-Policy:</b> Belajar berdasarkan strategi yang sedang digunakan agen.</li>
-    <li><b>Temporal Difference:</b> Memperbarui nilai berdasarkan pengalaman saat ini dan perkiraan berikutnya.</li>
-    <li><b>Lima Komponen:</b> Terdiri dari State, Action, Reward, Next State, dan Next Action.</li>
-    <li><b>Q-Value:</b> Menilai kualitas suatu tindakan dalam keadaan tertentu.</li>
-    <li><b>Exploration &amp; Exploitation:</b> Menggabungkan percobaan tindakan baru dan pemilihan tindakan terbaik.</li>
-    <li><b>Pembelajaran Bertahap:</b> Belajar melalui pengalaman secara berulang.</li>
-    <li><b>Learning Rate &amp; Discount Factor:</b> Mengatur perubahan nilai Q dan pertimbangan reward masa depan.</li>
-    <li><b>Tindakan Aktual:</b> Memperhitungkan tindakan berikutnya yang benar-benar dipilih agen.</li></ol>
-  </div>
- </div>
-</section>
-
-<!-- 5 -->
-<section class="slide" data-t="Pseudocode & Flowchart" data-bg="#FEADDD">
- <img class="stk" src="assets/i38.png" style="left:3%;bottom:8%;width:90px">
- <h2>Pseudocode &amp; Flowchart</h2>
- <div class="row" style="max-width:1100px;align-items:center;justify-content:center">
-  <div style="flex:2 1 420px"><img class="zoom" src="assets/i47.png" alt="Pseudocode SARSA"></div>
-  <div style="flex:1 1 220px;text-align:center"><img class="zoom" src="assets/i46.png" alt="Flowchart SARSA" style="max-height:62vh"></div>
- </div>
- <small>Klik gambar untuk memperbesar</small>
-</section>
-
-<!-- 6 -->
-<section class="slide" data-t="Rumus SARSA (update rule)" data-bg="#FEADDD">
- <div class="pill blue">Rumus Sarsa (update Rule)</div>
- <div class="card" style="text-align:center;padding:30px 12px;overflow-x:auto"><math display="block" id="fm"><mrow><mrow class="g-q"><mi>Q</mi><mo>(</mo><mrow class="g-cur"><msub><mi>S</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub></mrow><mo>)</mo></mrow><mo>←</mo><mrow class="g-q"><mi>Q</mi><mo>(</mo><mrow class="g-cur"><msub><mi>S</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub></mrow><mo>)</mo></mrow><mo>+</mo><mrow class="g-alpha"><mi>α</mi></mrow><mrow class="g-td"><mo>[</mo><mrow class="g-r"><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mo>+</mo><mrow class="g-gam"><mi>γ</mi></mrow><mrow class="g-q"><mi>Q</mi><mo>(</mo><mrow class="g-next"><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mo>)</mo></mrow><mo>−</mo><mrow class="g-q"><mi>Q</mi><mo>(</mo><mrow class="g-cur"><msub><mi>S</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub></mrow><mo>)</mo></mrow><mo>]</mo></mrow></mrow></math><div style="font-size:13px;opacity:.7;margin-top:8px">Klik salah satu parameter di bawah untuk melihat posisinya pada rumus</div></div>
- <div class="grid2" style="max-width:1100px" id="syms">
-  <div class="sym" data-k="cur"><img src="assets/s6_picture32.png" alt="">Current State &amp; Action</div>
-  <div class="sym" data-k="gam"><img src="assets/s6_picture52.png" alt="">Discount Factor</div>
-  <div class="sym" data-k="q"><img src="assets/s6_picture36.png" alt="">Action-Value Function</div>
-  <div class="sym" data-k="next"><img src="assets/s6_picture59.png" alt="">Next State &amp; Next Action</div>
-  <div class="sym" data-k="alpha"><img src="assets/s6_picture40.png" alt="">Learning Rate</div>
-  <div class="sym" data-k="td"><span class="mm"><math><mrow><mo>[</mo><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><mi>Q</mi><mo>(</mo><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>−</mo><mi>Q</mi><mo>(</mo><msub><mi>S</mi><mrow><mi>t</mi></mrow></msub><mo>,</mo><msub><mi>A</mi><mrow><mi>t</mi></mrow></msub><mo>)</mo><mo>]</mo></mrow></math></span>TD Error</div>
-  <div class="sym" data-k="r"><img src="assets/s6_picture44.png" alt="">Immediate Reward</div>
- </div>
-</section>
-
-<!-- 7 -->
-<section class="slide" data-t="Studi kasus" data-bg="#FEF9F2">
- <div class="pill">Studi kasus</div>
- <div class="card pink" style="max-width:1150px">
-  <p style="margin-top:0">Sebuah robot ditempatkan dalam lingkungan berbentuk grid berukuran 4 × 5. Robot harus menemukan jalur dari titik awal menuju titik tujuan dengan menghindari beberapa rintangan. Pada awalnya, robot belum mengetahui jalur terbaik sehingga perlu mempelajari tindakan yang tepat melalui percobaan berulang.</p>
-  <div class="row">
-   <div><b>Ketentuan studi kasus:</b>
-    <table style="background:var(--cream);margin-top:6px"><tr><th>Komponen</th><th>Implementasi</th></tr>
-     <tr><td>Agent</td><td>Robot</td></tr><tr><td>Environment</td><td>Grid World 4 × 5</td></tr><tr><td>State</td><td>Posisi robot</td></tr>
-     <tr><td>Action</td><td>Atas, bawah, kiri, kanan</td></tr><tr><td>Reward</td><td>mencapai tujuan +10</td></tr>
-     <tr><td>Reward</td><td>setiap langkah -1</td></tr><tr><td>Reward</td><td>menabrak rintangan/dinding -5</td></tr><tr><td>Goal</td><td>Mencapai titik tujuan</td></tr></table></div>
-   <div><b>Pertanyaan studi kasus:</b>
-    <ol><li>Bagaimana robot menentukan tindakan untuk mencapai tujuan?</li><li>Bagaimana algoritma SARSA memperbarui nilai Q berdasarkan reward yang diterima?</li><li>Bagaimana hasil pembelajaran SARSA dalam menemukan jalur menuju tujuan?</li></ol>
-    <b>Tujuan:</b> Menerapkan algoritma SARSA untuk membantu robot mempelajari jalur menuju tujuan berdasarkan pengalaman interaksinya dengan lingkungan.</div>
-  </div>
- </div>
-</section>
-
-<!-- 8 -->
-<section class="slide" data-t="Ilustrasi grid world" data-bg="#FEADDD">
- <div class="pill">Ilustrasi grid world</div>
- <div class="card" style="max-width:1100px"><div class="row" style="align-items:center">
-  <div><img class="zoom" src="assets/i62.png" alt="Grid world 4 × 5"></div>
-  <div><b>Aturan lingkungan:</b>
-   <ul><li>Robot memulai dari koordinat (0,0).</li><li>Tujuan berada pada koordinat (3,4).</li><li>Robot memiliki empat pilihan tindakan: atas, bawah, kiri, dan kanan.</li><li>Robot tidak boleh melewati rintangan.</li><li>Jika mencapai tujuan, episode berakhir.</li><li>Setiap percobaan perjalanan disebut satu episode.</li></ul>
-   Koordinat menggunakan indeks mulai dari 0. Jadi, (0,0) berarti baris pertama dan kolom pertama.</div></div></div>
-</section>
-
-<!-- 9 -->
-<section class="slide" data-t="Perhitungan manual" data-bg="#FEADDD">
- <div class="pill">perhitungan manual</div>
- <div class="card" style="max-width:1100px"><div class="row" style="align-items:center">
-  <div><table>
-   <tr><th>Parameter</th><th>Nilai</th></tr><tr><td>Q(s,a)</td><td>0</td></tr><tr><td>Learning rate (α)</td><td>0,1</td></tr>
-   <tr><td>Reward (r)</td><td>-1</td></tr><tr><td>Discount factor (γ)</td><td>0,9</td></tr><tr><td>Q(s',a')</td><td>0</td></tr></table></div>
-  <div class="steps s9" id="st9">
-   <div class="show"><img src="assets/s9_picture29.png" style="width:100%" alt=""></div>
-   <div><img src="assets/s9_picture30.png" style="width:66%" alt=""></div>
-   <div><img src="assets/s9_picture31.png" style="width:34%" alt=""></div>
-   <div><img src="assets/s9_picture32.png" style="width:21%" alt=""></div>
-   <div><img src="assets/s9_picture33.png" style="width:20%" alt=""></div>
-   <div class="ctl"><button class="tab" onclick="step9(1)">Langkah berikutnya ▶</button><button class="tab" onclick="step9(-9)">↺ Ulang</button></div>
-   <i>Contoh pembaruan Q-value pada satu pengalaman awal robot.</i></div>
- </div></div>
-</section>
-
-<!-- 10 -->
-<section class="slide" data-t="Implementasi program" data-bg="#FEADDD">
- <div class="card" style="text-align:center;max-width:900px;padding:60px 20px"><h2 style="color:#a0447a;font-weight:500">IMPLEMENTASI PROGRAM</h2></div>
-</section>
-
-<!-- 11 -->
-<section class="slide" data-t="Hasil" data-bg="#FEADDD">
- <div class="pill">hasil</div>
- <div class="card" style="max-width:1100px"><div class="row" style="align-items:center">
-  <div><img class="zoom" src="assets/i69.png" alt="Hasil jalur robot pada grid"></div>
-  <div><b>Analisis hasil</b>
-   <ul style="list-style:none;padding:0"><li>- Robot berhasil mencapai titik tujuan dari posisi awal.</li><li>- Robot menemukan jalur yang tidak melewati rintangan.</li><li>- Robot melewati 7 langkah untuk mencapai tujuan.</li><li>- Pembelajaran dilakukan melalui 3.000 episode.</li><li>- Hasil menunjukkan bahwa nilai Q dapat digunakan untuk membantu agen menentukan tindakan berdasarkan pengalaman.</li></ul></div></div></div>
-</section>
-
-<!-- 12 -->
-<section class="slide" data-t="Kesimpulan" data-bg="#FEF9F2">
- <h2>Kesimpulan</h2>
- <div class="card mint" style="max-width:1000px">
-  <p style="margin-top:0">SARSA (State–Action–Reward–State–Action) merupakan salah satu algoritma dalam Reinforcement Learning yang digunakan untuk membantu agen belajar mengambil keputusan melalui interaksi dengan lingkungan. Algoritma ini bekerja dengan mengamati keadaan (State), memilih tindakan (Action), menerima umpan balik berupa reward, kemudian mempelajari keadaan dan tindakan berikutnya.</p>
-  <p>SARSA termasuk algoritma On-Policy karena proses pembelajarannya didasarkan pada tindakan yang benar-benar dipilih oleh agen. Selain itu, SARSA menggunakan metode Temporal Difference Learning untuk memperbarui nilai Q secara bertahap berdasarkan pengalaman yang diperoleh.</p>
-  <p style="margin-bottom:0">Dengan adanya proses Exploration dan Exploitation, SARSA memungkinkan agen mencoba tindakan baru sekaligus memanfaatkan pengalaman sebelumnya untuk menentukan keputusan yang lebih baik</p></div>
-</section>
-
-<!-- 13 -->
-<section class="slide" data-t="Terima kasih" data-bg="#FEF9F2">
- <img class="stk" src="assets/i2.png" style="left:6%;top:12%;width:80px"><img class="stk" src="assets/i38.png" style="right:6%;bottom:14%;width:90px">
- <div class="card pink" style="text-align:center;max-width:760px" id="ty">
-  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:4px">
-   <img src="assets/i72.png" height="90"><img src="assets/i74.png" height="90"><img src="assets/i76.png" height="90"><img src="assets/i78.png" height="90"><img src="assets/i80.png" height="90"><img src="assets/i82.png" height="90"></div>
-  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:6px">
-   <img src="assets/i83.png" height="90"><img src="assets/i84.png" height="90"><img src="assets/i85.png" height="90"><img src="assets/i86.png" height="90"><img src="assets/i88.png" height="90"></div>
- </div>
-</section>
-
-<div id="bar">
- <button onclick="go(i-1)" aria-label="Sebelumnya">◀</button><button onclick="go(i+1)" aria-label="Berikutnya">▶</button>
- <div id="prog" title="Klik untuk loncat"><i></i></div><span id="cnt"></span>
- <button onclick="menu.classList.add('on')">☰ Daftar</button><button onclick="fs()">⛶</button>
-</div>
-<div id="menu"><div class="g"></div></div>
-<div id="lb"><img alt=""></div>
-
-<script>
-const S=[...document.querySelectorAll('.slide')],menu=document.getElementById('menu'),lb=document.getElementById('lb');
-let i=0;
-function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k==i));
- document.body.style.setProperty('--bg',S[i].dataset.bg);document.querySelector('#prog i').style.width=((i+1)/S.length*100)+'%';
- document.getElementById('cnt').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));menu.classList.remove('on')}
-menu.querySelector('.g').innerHTML=S.map((s,k)=>`<button onclick="go(${k})"><small>${k+1}</small>${s.dataset.t}</button>`).join('');
-menu.onclick=e=>{if(e.target==menu)menu.classList.remove('on')};
-document.getElementById('prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(Math.floor((e.clientX-r.left)/r.width*S.length))};
-addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' '||e.key=='PageDown')go(i+1);else if(e.key=='ArrowLeft'||e.key=='PageUp')go(i-1);else if(e.key=='Escape'){menu.classList.remove('on');lb.classList.remove('on')}else if(e.key=='m')menu.classList.toggle('on');else if(e.key=='f')fs()});
-let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70)go(i+(d<0?1:-1))});
-function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
-document.querySelectorAll('img.zoom').forEach(m=>m.onclick=()=>{lb.querySelector('img').src=m.src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
-document.querySelectorAll('#tabs4 .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs4 .tab').forEach(t=>t.classList.toggle('act',t==b));document.querySelectorAll('.tp').forEach(p=>p.hidden=p.dataset.k!=b.dataset.k)});
-document.querySelectorAll('#syms .sym').forEach(s=>s.onclick=()=>{const on=!s.classList.contains('act');
- document.querySelectorAll('#syms .sym').forEach(x=>x.classList.remove('act'));document.querySelectorAll('#fm .hl').forEach(x=>x.classList.remove('hl'));
- if(on){s.classList.add('act');document.querySelectorAll('#fm .g-'+s.dataset.k).forEach(x=>x.classList.add('hl'))}});
-let k9=0;function step9(d){const v=[...document.querySelectorAll('#st9>div:not(.ctl)')];k9=d<-1?0:Math.min(v.length-1,k9+d);v.forEach((e,j)=>e.classList.toggle('show',j<=k9))}
-go((parseInt(location.hash.slice(1))||1)-1);
-</script>
-</body>
-</html>
+    <li><b>Reinforcement
